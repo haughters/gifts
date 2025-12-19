@@ -1,0 +1,247 @@
+/* --- GLOBAL STYLES --- */
+body {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    background-color: hsl(250, 45%, 80%);
+    transition: background-color 0.5s ease;
+    overflow: hidden;
+}
+
+/* --- TICKET STYLES --- */
+.ticketContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.ticket {
+    animation: bouncingCard 0.6s ease-out infinite alternate;
+    background-color: white;
+    color: darkslategray;
+    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    width: 320px; /* Fixed width ensures image looks good */
+}
+
+.ticketCongratsHeader {
+    background-color: #d1405a;
+    color: white;
+    text-align: center;
+    padding: 15px 10px;
+}
+
+.ticketCongratsHeader h1 {
+    margin: 0;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.ticketCongratsHeader h3 {
+    margin: 5px 0 0 0;
+    font-weight: 400;
+    font-size: 1.1rem;
+}
+
+/* --- NEW: Image Header Styles --- */
+.ticketHeaderImageContainer {
+    position: relative;
+    width: 100%;
+    height: 120px; /* Adjust height depending on your image */
+    overflow: hidden;
+}
+
+.header-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers area without stretching */
+    display: block;
+}
+
+.header-overlay-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0;
+    text-align: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    /* Adds a dark shadow so white text pops against any image */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    /* Optional: adds a slight dark gradient at the bottom for better text readability */
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+/* Existing Ticket Styles */
+.ticketShadow {
+    animation: bouncingShadow 0.6s ease-out infinite alternate;
+    margin-top: 4px;
+    width: 95%;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.4);
+    filter: blur(12px);
+    z-index: 1;
+}
+
+hr {
+    width: 90%;
+    border: 1px solid #efefef;
+    margin-top: 0; /* Remove top margin so it sits snug against image */
+}
+
+.ticketDetail {
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 12px 16px; /* Increased padding slightly */
+}
+
+.ticketSubDetail {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    padding: 12px 16px;
+    color: #888;
+}
+
+.ticketSubDetail .code {
+    margin-right: 24px;
+}
+
+.ticketRip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.circleLeft {
+    width: 12px;
+    height: 24px;
+    background-color: hsl(250, 45%, 80%);
+    border-radius: 0 12px 12px 0;
+    transition: background-color 0.5s ease;
+}
+
+.ripLine {
+    width: 100%;
+    border-top: 3px solid hsl(250, 45%, 80%);
+    border-top-style: dashed;
+    transition: border-color 0.5s ease;
+}
+
+.circleRight {
+    width: 12px;
+    height: 24px;
+    background-color: hsl(250, 45%, 80%);
+    border-radius: 12px 0 0 12px;
+    transition: background-color 0.5s ease;
+}
+
+@keyframes bouncingCard {
+    from { transform: translateY(0); }
+    to { transform: translateY(-18px); }
+}
+
+@keyframes bouncingShadow {
+    from { transform: translateY(0px); }
+    to { transform: translateY(4px); }
+}
+
+/* --- QUIZ STYLES --- */
+#quiz-view {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 90%;
+    z-index: 10;
+}
+
+#progress {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.answer-btn {
+    background-color: #e85d75;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.answer-btn:hover {
+    transform: scale(1.02);
+    background-color: #d1405a;
+}
+
+#error-msg {
+    color: #d1405a;
+    font-weight: 600;
+    min-height: 24px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- SNOW ANIMATION STYLES --- */
+#snow-overlay {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255,255,255,0.8);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(400px);
+    }
+}
